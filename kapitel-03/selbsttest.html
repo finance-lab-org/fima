@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selbsttest Kapitel 3: Marktdesign und Orderbuch, Finanzmanagement und Kapitalmarkt (Master)</title>
+<style>
+/* Gestaltung des Selbsttests.
+   Kein externes Laden: keine Web-Schriften, keine Bilder, keine Verweise nach aussen. */
+:root{
+ --th-rot:#C90C0F;--th-orange:#EA5B0C;--th-violett:#B82585;
+ --th-rot-soft:#FBE7E7;--th-orange-soft:#FFF3E9;--th-violett-soft:#F7ECF3;
+ --gruen:#2D6A3F;--gruen-soft:#EAF3EC;
+ --bg:#FAFAFA;--card:#FFFFFF;--ink:#1A1A1A;--ink-soft:#404040;--ink-muted:#737373;--ink-faint:#A3A3A3;
+ --rule:#E5E5E5;--rule-soft:#F0F0F0;
+ --shadow-sm:0 1px 2px rgba(0,0,0,0.04);--shadow-md:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.04);
+ --serif:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ --mono:ui-monospace, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.container{max-width:1100px;margin:0 auto;padding:40px 32px 40px}
+
+/* Kopf */
+header.masthead{border-bottom:2px solid var(--th-rot);padding-bottom:28px;margin-bottom:36px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--th-rot);margin-bottom:12px}
+h1.masthead-title{font-weight:700;font-size:clamp(26px,3.5vw,38px);letter-spacing:-.02em;margin-bottom:8px}
+.masthead-kapitel{font-size:17px;font-weight:600;color:var(--ink-soft);margin-bottom:14px}
+.masthead-meta{display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);font-size:12px;color:var(--ink-muted)}
+.masthead-meta strong{color:var(--ink);font-weight:600}
+
+/* Karten und Abschnitte */
+section{margin-bottom:40px;scroll-margin-top:20px}
+.section-head{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.section-num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--th-rot);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.section-title{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.section-meta{font-family:var(--mono);font-size:12px;color:var(--ink-muted);margin-left:auto;white-space:nowrap}
+
+.hinweis{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--th-violett);border-radius:6px;padding:18px 22px;box-shadow:var(--shadow-sm)}
+.hinweis h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);margin-bottom:12px}
+.hinweis dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14px}
+.hinweis dt{font-family:var(--mono);font-weight:600;color:var(--th-violett);white-space:nowrap}
+.hinweis dd{color:var(--ink-soft)}
+
+/* Fragen */
+.frage{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:22px 24px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.frage-top{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.frage-nr{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--ink)}
+.frage-pts{font-family:var(--mono);font-size:12px;color:var(--ink-muted);white-space:nowrap}
+.frage-score{font-family:var(--mono);font-size:12px;font-weight:600;margin-left:auto;white-space:nowrap}
+.frage-body p{font-size:14.5px;color:var(--ink-soft);line-height:1.55;margin-bottom:8px}
+.frage-body p:last-child{margin-bottom:0;color:var(--ink);font-weight:500}
+
+/* KPRIM-Aussagen */
+.stmt{border-top:1px solid var(--rule-soft);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:start}
+.stmt:first-of-type{border-top:1px solid var(--rule);margin-top:14px}
+.stmt-text{font-size:14px;color:var(--ink);line-height:1.5}
+.lbl{font-family:var(--mono);color:var(--ink-faint);font-size:12px;margin-right:8px}
+.choice-wrap{display:flex;gap:8px;flex-shrink:0}
+.choice{font-family:inherit;font-size:13px;font-weight:500;color:var(--ink-soft);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:7px 16px;cursor:pointer;transition:all .12s;min-width:78px}
+.choice:hover{border-color:var(--ink);color:var(--ink);background:var(--bg)}
+.choice.sel{border-color:var(--ink);border-width:1.5px;background:var(--bg);color:var(--ink);font-weight:600}
+
+/* Single-Choice-Optionen */
+.optionen{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.option{display:flex;align-items:flex-start;gap:4px;width:100%;text-align:left;font-family:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:11px 14px;cursor:pointer;transition:all .12s}
+.option:hover{border-color:var(--ink);background:var(--bg)}
+.option.sel{border-color:var(--ink);border-width:1.5px;background:var(--bg);font-weight:600}
+.option .lbl{flex-shrink:0}
+
+/* Auswertung, erst nach Abgabe sichtbar */
+.stmt-result{grid-column:1/-1;font-size:13px;border-left:3px solid var(--rule);padding:10px 14px;border-radius:4px;background:var(--bg);margin-top:2px;display:none}
+.frage-result{font-size:13px;border-left:3px solid var(--rule);padding:10px 14px;border-radius:4px;background:var(--bg);margin-top:14px;display:none}
+body.submitted .stmt-result,body.submitted .frage-result{display:block}
+.stmt-result .verdict,.frage-result .verdict{font-weight:600;font-family:var(--mono);font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+.stmt-result .meta,.frage-result .meta{color:var(--ink-muted);font-size:12px}
+.stmt-result .expl,.frage-result .expl{color:var(--ink-soft);margin-top:5px;line-height:1.45}
+.stmt-result.ok,.frage-result.ok{border-left-color:var(--gruen);background:var(--gruen-soft)}
+.stmt-result.ok .verdict,.frage-result.ok .verdict{color:var(--gruen)}
+.stmt-result.bad,.frage-result.bad{border-left-color:var(--th-rot);background:var(--th-rot-soft)}
+.stmt-result.bad .verdict,.frage-result.bad .verdict{color:var(--th-rot)}
+.frage-loesung{font-size:13px;color:var(--ink-soft);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin-top:12px;white-space:pre-wrap;display:none}
+body.submitted .frage-loesung[data-has="1"]{display:block}
+
+/* Markierung der Schaltflaechen nach Abgabe */
+.choice.key-correct,.option.key-correct{border-color:var(--gruen);color:var(--gruen);background:var(--gruen-soft);font-weight:600}
+.choice.key-wrongpick,.option.key-wrongpick{border-color:var(--th-rot);color:var(--th-rot);background:var(--th-rot-soft);font-weight:600}
+body.submitted .choice,body.submitted .option{pointer-events:none;cursor:default}
+
+/* Ergebniskarten */
+#ergebnis{display:none}
+body.submitted #ergebnis{display:block}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:16px}
+.score-card{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--th-violett);border-radius:6px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.score-card.main{border-left-color:var(--th-rot)}
+.score-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);margin-bottom:10px}
+.score-value{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--ink)}
+.score-value .unit{font-size:14px;color:var(--ink-muted);font-weight:500}
+.score-sub{font-size:12px;color:var(--ink-muted);margin-top:6px}
+.legend-line{font-size:13px;color:var(--ink-muted);margin-top:8px}
+#ergebnisPlatzhalter{font-size:14px;color:var(--ink-muted)}
+body.submitted #ergebnisPlatzhalter{display:none}
+
+/* Abgabeleiste */
+.submitbar{position:sticky;bottom:0;z-index:20;margin-top:30px;background:var(--card);border:1px solid var(--rule);border-top:2px solid var(--th-rot);border-radius:8px 8px 0 0;box-shadow:0 -2px 12px rgba(0,0,0,.05);padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.counter{font-family:var(--mono);font-size:13px;color:var(--ink-muted)}
+.counter strong{color:var(--ink)}
+.btn{padding:11px 20px;border:1px solid var(--rule);border-radius:6px;background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:all .15s}
+.btn:hover{border-color:var(--ink);color:var(--ink);background:var(--bg)}
+.btn-primary{border-color:var(--th-rot);color:var(--th-rot)}
+.btn-primary:hover{background:var(--th-rot-soft);border-color:var(--th-rot);color:var(--th-rot)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn-reset{margin-left:auto}
+
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-muted)}
+
+/* Schmale Bildschirme: einspaltig, Schaltflaechen nebeneinander ueber die volle Breite */
+@media(max-width:600px){
+ .container{padding:26px 16px 26px}
+ .section-meta{margin-left:0;white-space:normal}
+ .frage{padding:18px 16px}
+ .frage-score{margin-left:0}
+ .stmt{grid-template-columns:1fr}
+ .choice-wrap{width:100%}
+ .choice{flex:1 1 0;min-width:0;padding:9px 8px}
+ .score-grid{grid-template-columns:1fr}
+ .submitbar{padding:14px 16px;gap:10px}
+ .submitbar .btn{flex:1 1 140px}
+ .btn-reset{margin-left:0}
+ .counter{flex:1 1 100%}
+ .hinweis{padding:16px}
+ .hinweis dl{grid-template-columns:1fr;gap:2px 0}
+ .hinweis dd{margin-bottom:8px}
+}
+
+/* Rueckweg zur Kapitelseite (nur auf der Website) */
+.zurueck{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--th-rot);text-decoration:none;margin-bottom:20px;padding:4px 0}
+.zurueck:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<div class="container">
+ <nav aria-label="Rückweg"><a class="zurueck" href="index.html">Zur Kapitelseite</a></nav>
+ <header class="masthead">
+  <div class="eyebrow">Selbsttest zur Vorlesung</div>
+  <h1 class="masthead-title">Finanzmanagement und Kapitalmarkt (Master)</h1>
+  <p class="masthead-kapitel">Kapitel 3: Marktdesign und Orderbuch</p>
+  <div class="masthead-meta">
+   <span>Punkte gesamt: <strong>72</strong></span>
+  </div>
+ </header>
+
+ <section id="hinweise">
+  <div class="hinweis">
+   <h2>So wird gewertet</h2>
+   <dl>
+    <dt>KPRIM</dt>
+    <dd>Vier Aussagen, jede unabhängig als richtig oder falsch. Alle vier korrekt beurteilt gibt die vollen Punkte, drei korrekt die halben Punkte, darunter null Punkte.</dd>
+    <dt>Single Choice</dt>
+    <dd>Genau eine der vier Antworten ist richtig. Die richtige Antwort gibt die vollen Punkte, jede andere null Punkte.</dd>
+    <dt>Offen gelassen</dt>
+    <dd>Nicht beantwortete Aussagen und Fragen zählen als falsch. Vor der Abgabe werden sie gezählt und genannt.</dd>
+    <dt>Ablauf</dt>
+    <dd>Sie arbeiten in Ihrem eigenen Tempo, ohne Zeitbegrenzung, und können den Test beliebig oft wiederholen. Die Auflösung mit Begründungen erscheint erst nach der Abgabe.</dd>
+    <dt>Modellannahmen</dt>
+    <dd>Die Rechenbeispiele sind voneinander unabhängig. Jedes angegebene Orderbuch enthält alle für die Frage relevanten Orders. R bezeichnet den letzten Handelspreis. Im fortlaufenden Handel gelten reguläre Orders ohne Volatilitätsunterbrechung, sofern die Aufgabe keine besonderen Bedingungen nennt.</dd>
+   </dl>
+  </div>
+ </section>
+
+ <section id="auswertung">
+  <div class="section-head">
+   <div class="section-num">Auswertung</div>
+   <div class="section-title">Ihr Ergebnis</div>
+  </div>
+  <div id="ergebnis"></div>
+  <p id="ergebnisPlatzhalter">Das Ergebnis erscheint hier nach der Abgabe.</p>
+ </section>
+
+ <main id="test"></main>
+
+ <div class="submitbar">
+  <div class="counter"><strong id="answered">0</strong> von <strong id="answeredTotal">0</strong> beantwortet</div>
+  <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitTest()">Abgeben</button>
+  <button type="button" class="btn btn-reset" id="resetBtn" onclick="resetTest()" style="display:none">Zurücksetzen</button>
+ </div>
+
+ <footer>Finanzmanagement und Kapitalmarkt (Master), TH Köln, Prof. Dr. Marc Mehlhorn. Selbsttest zur Vorlesung.</footer>
+
+</div>
+<script>
+const DATA = {"aufgaben": [{"nummer": 1, "titel": "Handelsmotive, Marktorganisation und Handelsphasen", "fragen": [{"nummer": 1, "typ": "Kprim", "punkte": 3, "text": "Ein Fonds verkauft Aktien, um zugesagte Auszahlungen zu finanzieren. Seine Bank leitet die Order an den Handelsplatz weiter. Dort kauft ein Dealer die Aktien für den eigenen Bestand. Beurteilen Sie die Aussagen zu diesem Geschäft.", "optionen": [{"text": "Der beschriebene Verkauf lässt sich durch Liquiditätsbedarf erklären.", "isCorrect": true, "erklaerung": "Die Auszahlungen erzeugen einen Bedarf an Geld. Dafür kann der Fonds Aktien verkaufen, auch wenn sich seine Einschätzung des Aktienwerts nicht geändert hat."}, {"text": "Die Weiterleitung macht die Bank zur Käuferin der Aktien.", "isCorrect": false, "erklaerung": "Die Bank vermittelt in diesem Geschäft als Broker. Der Dealer übernimmt die Aktien auf eigene Rechnung."}, {"text": "Aus dem Verkaufsauftrag allein lässt sich keine negative Nachricht über das Unternehmen ableiten.", "isCorrect": true, "erklaerung": "Derselbe Auftrag kann auf Liquiditätsbedarf, eine Umschichtung oder eine geänderte Werterwartung zurückgehen. Das Vorzeichen der Order verrät das Motiv nicht."}, {"text": "Mit der Weiterleitung ist der Abschluss mit dem Dealer bereits zustande gekommen.", "isCorrect": false, "erklaerung": "Die Weiterleitung bringt die Order zum Handelsplatz. Erst das Zusammenführen mit einer passenden Gegenorder erzeugt den Abschluss."}]}, {"nummer": 2, "typ": "Kprim", "punkte": 3, "text": "An einem Handelsplatz stellen Market Maker eigene Kauf- und Verkaufslimits in ein zentrales Orderbuch. Weitere Teilnehmer können ihre Limits in dasselbe Buch einstellen. Die Zusammenführung folgt den Regeln des Handelsplatzes.", "optionen": [{"text": "Weil ein Market Maker Preise stellt, muss jeder Abschluss diesen Market Maker als Gegenpartei haben.", "isCorrect": false, "erklaerung": "Auch die Orders zweier anderer Teilnehmer können zueinander passen. Der Market Maker ist an einem solchen Abschluss nicht beteiligt."}, {"text": "Der Market Maker handelt auf eigene Rechnung, wenn eine seiner Orders ausgeführt wird.", "isCorrect": true, "erklaerung": "Seine Geld- und Briefangebote sind eigene Handelsangebote. Ein Abschluss verändert seinen Bestand."}, {"text": "Ein verbessertes Verkaufslimit eines anderen Teilnehmers darf erst nach dem älteren, teureren Limit des Market Makers ausgeführt werden.", "isCorrect": false, "erklaerung": "Bei Verkaufslimits hat der niedrigere Preis Vorrang. Die Zeitpriorität entscheidet erst bei gleichem Limit."}, {"text": "Die Herkunft der Angebote und die Regeln der Zusammenführung sind zwei verschiedene Merkmale des Handelssystems.", "isCorrect": true, "erklaerung": "Ein zentrales Orderbuch kann sowohl Orders anderer Teilnehmer als auch Quotes eines Market Makers zusammenführen."}]}, {"nummer": 3, "typ": "Kprim", "punkte": 3, "text": "Vergleichen Sie den ETF-Handelstag auf Xetra und das Stuttgarter Modell „Fortlaufende Auktionen in Euro“, wie sie im Kapitel dargestellt werden.", "optionen": [{"text": "Auf Xetra kann ein Handelstag sowohl Phasen mit fortlaufendem Handel als auch geplante Auktionen enthalten.", "isCorrect": true, "erklaerung": "Im gezeigten Ablauf liegen zwischen Eröffnungs-, Mittags- und Schlussauktion Phasen mit fortlaufendem Handel."}, {"text": "Im Stuttgarter Modell beginnt unmittelbar nach einer Auktion die nächste. Eine passende Ordersituation löst darin die Preisfeststellung aus.", "isCorrect": true, "erklaerung": "Nach einer Auktion beginnt unmittelbar die nächste. Eine passende Ordersituation löst die nächste Preisfeststellung aus."}, {"text": "Weil in Stuttgart fortlaufend Auktionen beginnen, ist für jede Auktion ein festes Minutenintervall vorgegeben.", "isCorrect": false, "erklaerung": "Die Auktionen folgen im dargestellten Modell keinem festen Minutenraster. Ihre Dauer hängt von der Ordersituation ab."}, {"text": "Im fortlaufenden Handel erhalten alle Orders, die innerhalb derselben Minute ausgeführt werden, einen gemeinsamen Preis.", "isCorrect": false, "erklaerung": "Der Handel prüft eintreffende Orders nacheinander. Bereits eine einzelne größere Order kann auf mehreren Preisstufen ausgeführt werden."}]}, {"nummer": 4, "typ": "Kprim", "punkte": 3, "text": "Für ein Lehrbeispiel beträgt der letzte Handelspreis 80,00\u00a0Euro. Das fiktive dynamische Band reicht 1,5\u00a0% nach oben und unten. Eine neue Order ergäbe rechnerisch einen Preis von 81,30\u00a0Euro. Beurteilen Sie den Mechanismus der Volatilitätsunterbrechung.", "optionen": [{"text": "Der potenzielle Preis liegt innerhalb des Bands, weil die Abweichung von 1,30\u00a0Euro kleiner als 1,50\u00a0Euro ist.", "isCorrect": false, "erklaerung": "Vom Referenzpreis 80,00\u00a0Euro bis zur oberen Bandgrenze sind es 1,5\u00a0% von 80,00\u00a0Euro, also 1,20\u00a0Euro. Mit 81,30\u00a0Euro liegt der potenzielle Preis 0,10\u00a0Euro über der Grenze von 81,20\u00a0Euro."}, {"text": "Für die Bandprüfung genügt der potenzielle Ausführungspreis. Ein vorheriger Abschluss zu 81,30\u00a0Euro ist dafür nicht nötig.", "isCorrect": true, "erklaerung": "Der Handelsplatz prüft den Preis vor der regulären Ausführung. Hier überschreitet 81,30\u00a0Euro die obere Grenze."}, {"text": "In der zusätzlichen Auktion können weitere Aufträge in die Preisfeststellung eingehen.", "isCorrect": true, "erklaerung": "Die Unterbrechung ermöglicht eine erneute Sammlung von Orders. Dadurch kann sich die für die Preisfeststellung maßgebliche Nachfrage oder das Angebot ändern."}, {"text": "Aus der oberen Bandgrenze folgt, dass die zusätzliche Auktion genau bei 81,20\u00a0Euro schließen muss.", "isCorrect": false, "erklaerung": "Der potenzielle Ausführungspreis überschreitet hier die obere Bandgrenze und löst damit die Unterbrechung aus. Den Auktionspreis bestimmen die für die Auktion vorliegenden Aufträge nach den Auktionsregeln."}]}]}, {"nummer": 2, "titel": "Orderbuch lesen und Prioritäten anwenden", "fragen": [{"nummer": 1, "typ": "Single-Choice", "punkte": 3, "text": "Die besten Limits sind 49,80\u00a0Euro auf der Kaufseite und 50,20\u00a0Euro auf der Verkaufsseite. Der letzte Abschluss war bei 50,10\u00a0Euro. Welche Kombination aus Mittelkurs M, absolutem Spread S und relativem Spread in Basispunkten ist richtig?", "optionen": [{"text": "M = 50,10\u00a0Euro, S = 0,40\u00a0Euro, relativer Spread ≈ 79,84 Basispunkte.", "isCorrect": false, "erklaerung": "50,10\u00a0Euro war der letzte Handelspreis. Der Mittelkurs ist der Durchschnitt der aktuellen besten Limits. Er ist auch der Nenner des relativen Spreads."}, {"text": "M = 50,00\u00a0Euro, S = 0,20\u00a0Euro, relativer Spread = 40 Basispunkte.", "isCorrect": false, "erklaerung": "0,20\u00a0Euro ist der halbe Abstand zwischen Bid und Ask. Die Geld-Brief-Spanne ist die ganze Differenz zwischen dem besten Ask und dem besten Bid."}, {"text": "M = 50,00\u00a0Euro, S = 0,40\u00a0Euro, relativer Spread = 80 Basispunkte.", "isCorrect": true, "erklaerung": "M = (49,80 + 50,20) / 2 = 50,00. S = 50,20 − 49,80 = 0,40. Der relative Spread beträgt 0,40 / 50,00 = 0,008. Multipliziert mit 10.000 ergibt das 80 Basispunkte."}, {"text": "M = 50,00\u00a0Euro, S = 0,40\u00a0Euro, relativer Spread = 0,8 Basispunkte.", "isCorrect": false, "erklaerung": "0,008 entspricht 0,8\u00a0Prozent. Ein Prozent sind 100 Basispunkte, also ergeben sich 80 Basispunkte."}]}, {"nummer": 2, "typ": "Single-Choice", "punkte": 3, "text": "Eine Preisleiter zeigt auf der Kaufseite 30\u00a0Stück Market und 80\u00a0Stück mit Limit 24,90\u00a0Euro. Die Verkaufsseite ist leer. R beträgt 25,00\u00a0Euro. Was können Sie unmittelbar aus diesen Angaben ableiten?", "optionen": [{"text": "Das beste Kauflimit ist 24,90\u00a0Euro. Für die Geld-Brief-Spanne fehlt ein Verkaufslimit.", "isCorrect": true, "erklaerung": "Die Market-Zeile gibt eine Stückzahl ohne eigenes Preislimit an. Für den Spread werden ein beziffertes bestes Bid und ein bezifferter bester Ask benötigt."}, {"text": "Das beste Kauflimit ist 25,00\u00a0Euro, weil die Market Order den Referenzpreis als Limit übernimmt.", "isCorrect": false, "erklaerung": "R ist der letzte Abschluss. Er erteilt der wartenden Market Order keine Preisvorgabe."}, {"text": "Die 30\u00a0Stück Market werden sofort zu 24,90\u00a0Euro gegen den vorhandenen Limit-Kauf ausgeführt.", "isCorrect": false, "erklaerung": "Beide Orders sind Kauforders. Für einen Abschluss ist eine passende Verkaufsorder erforderlich."}, {"text": "Die fehlende Verkaufsseite kann mit 25,00\u00a0Euro angesetzt werden. Der Spread beträgt dann 0,10\u00a0Euro.", "isCorrect": false, "erklaerung": "Ein früherer Abschluss stellt aktuell keine Verkaufsstücke bereit. Aus R kann man den fehlenden Ask nicht ergänzen."}]}, {"nummer": 3, "typ": "Single-Choice", "punkte": 3, "text": "Auf der Verkaufsseite warten 50\u00a0Stück zu 40,20\u00a0Euro seit 09:00 Uhr, 60\u00a0Stück zu 40,10\u00a0Euro seit 09:02 Uhr und 70\u00a0Stück zu 40,10\u00a0Euro seit 09:04 Uhr. Ein Market-Kauf über 100\u00a0Stück trifft ein. Welche Restmengen stehen anschließend noch auf der Verkaufsseite?", "optionen": [{"text": "50\u00a0Stück zu 40,20\u00a0Euro und 30\u00a0Stück aus der Order von 09:02 Uhr zu 40,10\u00a0Euro.", "isCorrect": false, "erklaerung": "Am gleichen Limit ist die Order von 09:02 Uhr vor der von 09:04 Uhr an der Reihe. Die ältere wird vollständig ausgeführt."}, {"text": "10\u00a0Stück aus der Order von 09:02 Uhr und 70\u00a0Stück aus der Order von 09:04 Uhr, beide zu 40,10\u00a0Euro.", "isCorrect": false, "erklaerung": "Das ergäbe sich, wenn die ältere, teurere Order zuerst ausgeführt würde. Die beiden niedrigeren Verkaufslimits haben Vorrang."}, {"text": "50\u00a0Stück zu 40,20\u00a0Euro und je 15\u00a0Stück aus beiden Orders zu 40,10\u00a0Euro.", "isCorrect": false, "erklaerung": "Die 100\u00a0Stück werden am besten Limit nach Zeitpriorität zugeteilt. Eine gleichmäßige Kürzung beider Orders ist hier nicht vorgesehen."}, {"text": "50\u00a0Stück zu 40,20\u00a0Euro und 30\u00a0Stück aus der Order von 09:04 Uhr zu 40,10\u00a0Euro.", "isCorrect": true, "erklaerung": "Am besten Ask handeln erst 60\u00a0Stück der älteren und dann 40 der 70 jüngeren Stücke. Deren Rest von 30 und die 50\u00a0Stück zu 40,20\u00a0Euro bleiben stehen."}]}, {"nummer": 4, "typ": "Single-Choice", "punkte": 3, "text": "Bestes Bid 69,80\u00a0Euro, bester Ask 70,20\u00a0Euro, R = 70,10\u00a0Euro. Es gibt nur Limit Orders. Ein regulärer Kauf von 70\u00a0Stück mit Limit 70,00\u00a0Euro trifft ein. Welche Werte gelten unmittelbar danach?", "optionen": [{"text": "R = 70,00\u00a0Euro, bester Ask = 70,20\u00a0Euro, Spread = 0,20\u00a0Euro.", "isCorrect": false, "erklaerung": "Das neue Bid verbessert den Spread. R bleibt bei 70,10\u00a0Euro, weil der Kauf noch keinen Abschluss erzeugt hat."}, {"text": "R = 70,10\u00a0Euro, bestes Bid = 70,00\u00a0Euro, Spread = 0,20\u00a0Euro.", "isCorrect": true, "erklaerung": "Das Kauflimit liegt unter dem Ask und über dem bisherigen Bid. Es wartet als neues bestes Bid. Der Spread sinkt auf 70,20 − 70,00 = 0,20\u00a0Euro."}, {"text": "R = 70,10\u00a0Euro, bestes Bid = 69,80\u00a0Euro, Spread = 0,40\u00a0Euro.", "isCorrect": false, "erklaerung": "Der letzte Handelspreis bleibt bestehen. Die neue wartende Order ändert aber das beste Bid und damit den Spread."}, {"text": "R = 70,20\u00a0Euro, bestes Bid = 69,80\u00a0Euro, Spread = 0,40\u00a0Euro.", "isCorrect": false, "erklaerung": "Ein Kauf zu 70,20\u00a0Euro würde das Kauflimit verletzen. Es entsteht kein Abschluss."}]}]}, {"nummer": 3, "titel": "Ausführungspreise im fortlaufenden Handel", "fragen": [{"nummer": 1, "typ": "Kprim", "punkte": 3, "text": "Im Buch warten nur Verkaufsorders, 40\u00a0Stück zu 62,10\u00a0Euro und 50\u00a0Stück zu 62,30\u00a0Euro. R = 62,00\u00a0Euro. Ein regulärer Kauf von 100\u00a0Stück mit Limit 62,20\u00a0Euro trifft ein.", "optionen": [{"text": "Die ersten 40\u00a0Stück handeln zu 62,10\u00a0Euro.", "isCorrect": true, "erklaerung": "Der Kauf erreicht das wartende beste Verkaufslimit. Gegen eine ruhende Limit Order bildet deren Preis den Ausführungspreis."}, {"text": "Weil das Kauflimit zwischen beiden Angeboten liegt, handeln weitere 50\u00a0Stück zum Kompromisspreis von 62,20\u00a0Euro.", "isCorrect": false, "erklaerung": "Die Verkäufer der zweiten Stufe verlangen mindestens 62,30\u00a0Euro. Ein Preis von 62,20\u00a0Euro würde ihr Limit verletzen."}, {"text": "Nach der Ausführung stellt der Rest des Kaufs 60\u00a0Stück Liquidität zu 62,20\u00a0Euro bereit.", "isCorrect": true, "erklaerung": "100 − 40 = 60\u00a0Stück bleiben offen. Da für den Rest kein kompatibler Ask vorliegt, wartet er mit seinem ursprünglichen Kauflimit."}, {"text": "Der letzte Handelspreis steigt durch den Eintrag des Restkaufs auf 62,20\u00a0Euro.", "isCorrect": false, "erklaerung": "Nur die 40\u00a0Stück zu 62,10\u00a0Euro wurden gehandelt. Diese Ausführung setzt R auf 62,10\u00a0Euro."}]}, {"nummer": 2, "typ": "Kprim", "punkte": 3, "text": "Zwei unabhängige Versuche beginnen mit demselben Buch. Es warten ausschließlich 60\u00a0Stück Market auf der Kaufseite, R = 81,20\u00a0Euro. In Versuch I treffen 40\u00a0Stück Verkauf-Market ein, in Versuch II ein Verkauf von 80\u00a0Stück mit Limit 81,50\u00a0Euro.", "optionen": [{"text": "In Versuch I benötigt das System zuerst ein Verkaufslimit als Preisanker.", "isCorrect": false, "erklaerung": "Bei Market gegen Market liefert der vorhandene Referenzpreis den Ausführungspreis."}, {"text": "In Versuch I handeln 40\u00a0Stück zu 81,20\u00a0Euro. 20\u00a0Stück Kauf-Market bleiben offen.", "isCorrect": true, "erklaerung": "Bei zwei unlimitierten Gegenseiten gilt P = R. Die kleinere Menge begrenzt den Abschluss auf 40\u00a0Stück."}, {"text": "In Versuch II wartet der gesamte Verkauf, weil sein Limit über dem bisherigen R liegt.", "isCorrect": false, "erklaerung": "Die wartende Kauf-Market-Order hat keine Preisobergrenze. Gegen sie kann der neue Verkauf zum höheren Wert aus R und Verkaufslimit handeln."}, {"text": "In Versuch II handeln 60\u00a0Stück zu 81,50\u00a0Euro. 20\u00a0Stück warten als Limit-Verkauf zu 81,50\u00a0Euro.", "isCorrect": true, "erklaerung": "Der erste Preis ist max(81,20; 81,50) = 81,50\u00a0Euro. Nach Ausführung der 60 Kaufstücke bleibt der reguläre Verkaufsrest ohne Gegenorder."}]}, {"nummer": 3, "typ": "Kprim", "punkte": 3, "text": "Auf der Verkaufsseite warten 25\u00a0Stück Market und 60\u00a0Stück mit Limit 38,60\u00a0Euro. R = 38,80\u00a0Euro. Vergleichen Sie zwei Alternativen, jeweils aus demselben Ausgangsbuch. I ist ein Kauf-Market über 50\u00a0Stück, II ein regulärer Kauf von 50\u00a0Stück mit Limit 38,50\u00a0Euro.", "optionen": [{"text": "In I handeln die ersten 25\u00a0Stück zu 38,60\u00a0Euro gegen die wartende Market Order.", "isCorrect": true, "erklaerung": "Die Market Order hat Vorrang. Der erste Kaufpreis ist min(R; A) = min(38,80; 38,60) = 38,60\u00a0Euro."}, {"text": "In I handeln anschließend weitere 25\u00a0Stück gegen das Verkaufslimit. Dort bleiben 35\u00a0Stück offen.", "isCorrect": true, "erklaerung": "Der Kauf benötigt noch 25\u00a0Stück. Sie handeln am nun besten Ask zu 38,60\u00a0Euro. Die verfügbare Limitmenge sinkt von 60 auf 35."}, {"text": "In II handeln die ersten 25\u00a0Stück gegen die Market Order zu 38,60\u00a0Euro.", "isCorrect": false, "erklaerung": "Das eintreffende Kauflimit begrenzt auch diesen ersten Abschluss. min(R; L; A) = min(38,80; 38,50; 38,60) = 38,50\u00a0Euro."}, {"text": "In II bleibt die Market-Verkaufsorder offen, weil das Kauflimit unter dem besten Ask liegt.", "isCorrect": false, "erklaerung": "Der Ask begrenzt, zu welchem Preis die limitierte Verkäuferseite handeln kann. Die Market-Verkaufsorder ist unlimitiert und wird zu 38,50\u00a0Euro vollständig ausgeführt. Nur der restliche Kauf von 25\u00a0Stück wartet."}]}, {"nummer": 4, "typ": "Kprim", "punkte": 3, "text": "Auf der Kaufseite stehen 35\u00a0Stück Market und 20\u00a0Stück mit Limit 53,40\u00a0Euro. R = 53,70\u00a0Euro. Eine Verkaufs-Market-Order über 65\u00a0Stück trifft ein. Weitere Orders liegen nicht vor.", "optionen": [{"text": "Der erste Abschluss betrifft 35\u00a0Stück zu 53,70\u00a0Euro.", "isCorrect": true, "erklaerung": "Zuerst handeln die wartenden Market-Käufe. Für den neuen Market-Verkauf gilt max(R; B) = max(53,70; 53,40) = 53,70\u00a0Euro."}, {"text": "Die nächsten 20\u00a0Stück handeln ebenfalls zu 53,70\u00a0Euro, weil R noch auf diesem Wert steht.", "isCorrect": false, "erklaerung": "Nach Verbrauch der Market-Käufe steht nur das Kauflimit zur Verfügung. Der Market-Verkauf handelt auf dieser Stufe zu 53,40\u00a0Euro."}, {"text": "10\u00a0Stück bleiben als unlimitierter Verkaufsrest offen.", "isCorrect": true, "erklaerung": "35 + 20 = 55\u00a0Stück werden ausgeführt. Für die übrigen 65 − 55 = 10\u00a0Stück gibt es keine Kauforder. Der reguläre Market-Rest behält seinen Ordertyp."}, {"text": "R bleibt für die nächste eintreffende Order bei 53,70\u00a0Euro.", "isCorrect": false, "erklaerung": "Nach den ersten 35\u00a0Stück aktualisiert der zweite Abschluss R auf 53,40\u00a0Euro. Der offene Rest löst keine weitere Preisfeststellung aus."}]}]}, {"nummer": 4, "titel": "Auktionspreis, Überhang und Zuteilung", "fragen": [{"nummer": 1, "typ": "Single-Choice", "punkte": 3, "text": "In der Auktion sind nur 29, 30 und 31\u00a0Euro als Kandidaten zu prüfen. Kaufseite: 30\u00a0Stück Market, 90 mit Limit 31, 70 mit Limit 30. Verkaufsseite: 20\u00a0Stück Market, 100 mit Limit 29, 50 mit Limit 31. Welches Ergebnis liefert das Meistausführungsprinzip einschließlich der Überhangregel?", "optionen": [{"text": "29\u00a0Euro bei 120\u00a0Stück, weil der niedrigste Preis mit maximalem Volumen zählt.", "isCorrect": false, "erklaerung": "Bei 29 und 30\u00a0Euro beträgt der Kaufüberhang jeweils 70\u00a0Stück. Bei 31\u00a0Euro handeln ebenfalls 120\u00a0Stück, der absolute Überhang ist dort mit 50\u00a0Stück kleiner."}, {"text": "30\u00a0Euro bei 190\u00a0Stück, weil hier die gesamte Kaufmenge berücksichtigt wird.", "isCorrect": false, "erklaerung": "Bei 30\u00a0Euro stehen den 190 Kaufstücken nur 120 Verkaufsstücke gegenüber. Die kleinere der beiden Seiten begrenzt das ausführbare Volumen."}, {"text": "31\u00a0Euro bei 170\u00a0Stück mit einem Kaufüberhang von 50\u00a0Stück.", "isCorrect": false, "erklaerung": "Bei 31\u00a0Euro stehen 170 Verkaufsstücken nur 120 Kaufstücke gegenüber. 50\u00a0Stück bilden einen Verkaufsüberhang."}, {"text": "31\u00a0Euro bei 120\u00a0Stück mit einem Verkaufsüberhang von 50\u00a0Stück.", "isCorrect": true, "erklaerung": "Bei 29 und 30\u00a0Euro passen jeweils 190\u00a0Stück auf der Kaufseite und 120\u00a0Stück auf der Verkaufsseite. Bei 31\u00a0Euro passen 120 Kauf- und 170 Verkaufsstücke. An jedem Preis bestimmt die kleinere Menge das Handelsvolumen von 120\u00a0Stück. Der kleinste absolute Überhang ist 50 bei 31\u00a0Euro."}]}, {"nummer": 2, "typ": "Single-Choice", "punkte": 3, "text": "Für drei Preiskandidaten sind die kumulierten Mengen (Kauf / Verkauf in Stück) bekannt. Bei 97,00\u00a0Euro: 180 / 130. Bei 97,50\u00a0Euro: 180 / 130. Bei 98,00\u00a0Euro: 120 / 130. Andere Preise sind ausgeschlossen. Der Referenzpreis ist 97,00\u00a0Euro. Welcher Auktionspreis folgt im Kursmodell?", "optionen": [{"text": "97,00\u00a0Euro, weil R jeden Gleichstand beim Volumen entscheidet.", "isCorrect": false, "erklaerung": "Die beiden niedrigeren Preise weisen sowohl gleiches maximales Volumen als auch gleich großen Kaufüberhang auf. Bei durchgehendem Kaufüberhang entscheidet unter ihnen der höhere Preis."}, {"text": "97,50\u00a0Euro, weil nach der Volumen- und Überhangprüfung zwei Preise mit Kaufüberhang übrig sind.", "isCorrect": true, "erklaerung": "Die ersten beiden Preise ermöglichen je 130\u00a0Stück bei U = +50. 98,00\u00a0Euro ermöglicht nur 120\u00a0Stück. Der höchste der verbliebenen Preise mit Kaufüberhang ist 97,50\u00a0Euro."}, {"text": "98,00\u00a0Euro, weil dort der kleinste absolute Überhang vorliegt.", "isCorrect": false, "erklaerung": "Der absolute Überhang von 10 ist kleiner, aber das Volumen fällt auf 120. Die Maximierung des Volumens hat Vorrang."}, {"text": "97,25\u00a0Euro, weil man bei gleichem Überhang den Mittelwert bildet.", "isCorrect": false, "erklaerung": "97,25\u00a0Euro ist kein zugelassener Kandidat. Zudem verwendet die Entscheidungsregel bei durchgehendem Kaufüberhang den höchsten verbliebenen Preis."}]}, {"nummer": 3, "typ": "Single-Choice", "punkte": 3, "text": "In der Auktion stehen sich 200 Kaufstücke mit Limit 55,50\u00a0Euro und 200 Verkaufsstücke mit Limit 54,50\u00a0Euro gegenüber. Zulässige Preise liegen auf einem Raster von 0,10\u00a0Euro. Es gibt keine weiteren Orders. R = 55,80\u00a0Euro. Welcher Preis wird festgestellt?", "optionen": [{"text": "55,50\u00a0Euro für alle 200\u00a0Stück.", "isCorrect": true, "erklaerung": "Von 54,50 bis 55,50\u00a0Euro sind beide Limits vereinbar. Überall handeln 200\u00a0Stück ohne Überhang. R liegt darüber, also bestimmt die obere Intervallgrenze 55,50\u00a0Euro den Preis."}, {"text": "55,80\u00a0Euro für alle 200\u00a0Stück.", "isCorrect": false, "erklaerung": "R liegt oberhalb des Kauflimits. Zu diesem Preis könnte die Kaufseite kein einziges Stück abnehmen."}, {"text": "55,00\u00a0Euro für alle 200\u00a0Stück.", "isCorrect": false, "erklaerung": "55,00\u00a0Euro liegt im ausgeglichenen Intervall. Bei R oberhalb des Intervalls entscheidet die obere Grenze, nicht dessen Mittelpunkt."}, {"text": "54,50\u00a0Euro für 100\u00a0Stück und 55,50\u00a0Euro für 100\u00a0Stück.", "isCorrect": false, "erklaerung": "Die Auktion bestimmt einen einheitlichen Preis für alle ausgeführten Stücke. Es gibt keine Aufteilung der Ausführungen auf die beiden Limits."}]}, {"nummer": 4, "typ": "Single-Choice", "punkte": 3, "text": "Der Auktionspreis steht mit 70,00\u00a0Euro fest, das Volumen mit 100\u00a0Stück. Auf der Kaufseite warten 20\u00a0Stück Market, 40\u00a0Stück mit Limit 70,50\u00a0Euro und zwei Orders mit Limit 70,00\u00a0Euro: 30\u00a0Stück seit 09:05 Uhr und 40\u00a0Stück seit 09:06 Uhr. Die Orders bleiben nach der Auktion gültig. Was ist auf der Kaufseite anschließend offen?", "optionen": [{"text": "30\u00a0Stück der Order von 09:05 Uhr.", "isCorrect": false, "erklaerung": "Zuerst werden 20\u00a0Stück Market und die 40\u00a0Stück mit höherem Kauflimit zugeteilt. Von den übrigen 40\u00a0Stück erhält die ältere Order am Auktionspreis 30\u00a0Stück und die jüngere 10\u00a0Stück."}, {"text": "Je 15\u00a0Stück aus den Orders von 09:05 und 09:06 Uhr.", "isCorrect": false, "erklaerung": "Am gleichen Limit gilt im Kursmodell die Zeitpriorität. Der Überhang wird nicht gleichmäßig auf beide Orders verteilt."}, {"text": "30\u00a0Stück der Order von 09:06 Uhr.", "isCorrect": true, "erklaerung": "Die 20\u00a0Stück Market, die 40\u00a0Stück mit höherem Limit und die 30\u00a0Stück der älteren Order ergeben zusammen 90\u00a0Stück. Die letzten 10\u00a0Stück werden der jüngeren Order zugeteilt. Bei ihr bleiben 40 − 10 = 30\u00a0Stück offen."}, {"text": "30\u00a0Stück des Kaufs mit Limit 70,50\u00a0Euro.", "isCorrect": false, "erklaerung": "Das höhere Kauflimit macht diesen Kauf vorrangig. Alle 40\u00a0Stück werden zum einheitlichen Auktionspreis von 70,00\u00a0Euro ausgeführt."}]}]}, {"nummer": 5, "titel": "Stop-Orders, Gültigkeit und Iceberg Orders", "fragen": [{"nummer": 1, "typ": "Kprim", "punkte": 3, "text": "Ein Verkaufs-Stop-Limit über 90\u00a0Stück hat Stop 48,00\u00a0Euro und Limit 47,80\u00a0Euro. Der letzte Handelspreis fällt von 48,20 unmittelbar auf 47,60\u00a0Euro. Nach diesem Abschluss stehen auf der Kaufseite nur 100\u00a0Stück mit Limit 47,70\u00a0Euro. Der Auftrag ist regulär gültig.", "optionen": [{"text": "Der Abschluss zu 47,60\u00a0Euro aktiviert den Stop, obwohl kein Abschluss genau bei 48,00\u00a0Euro stattgefunden hat.", "isCorrect": true, "erklaerung": "Für den Verkaufs-Stop genügt das Erreichen oder Unterschreiten der Schwelle. Der Sprung von 48,20 auf 47,60 erfüllt die Bedingung."}, {"text": "Die 90\u00a0Stück werden rückwirkend dem auslösenden Abschluss zu 47,60\u00a0Euro zugerechnet.", "isCorrect": false, "erklaerung": "Erst dieser Abschluss aktiviert die Verkaufs-Limit-Order. Außerdem liegt 47,60\u00a0Euro unter ihrem Mindestverkaufspreis."}, {"text": "Nach der Aktivierung stehen die 90\u00a0Stück mit Verkaufslimit 47,80\u00a0Euro im Buch.", "isCorrect": true, "erklaerung": "Der beste Kauf bietet 47,70\u00a0Euro. Solange das Verkaufslimit höher liegt und kein anderes passendes Angebot eintrifft, wartet die aktivierte Order."}, {"text": "Ein sonst identischer Stop Market hätte nach seiner Aktivierung 90\u00a0Stück zu 47,70\u00a0Euro verkaufen können.", "isCorrect": true, "erklaerung": "Die aktive Verkaufs-Market-Order trifft auf 100\u00a0Stück zu 47,70\u00a0Euro. Der beste verfügbare Kauf deckt alle 90\u00a0Stück."}]}, {"nummer": 2, "typ": "Kprim", "punkte": 3, "text": "Ein Händler möchte mit demselben Kauflimit verschiedene Ziele verfolgen. Der Handelsplatz unterstützt die in den Aussagen genannten Aufträge. Beurteilen Sie die Wirkung der Zusätze.", "optionen": [{"text": "Good for Day löscht den gesamten Auftrag sofort, wenn er bei Eingang nicht vollständig ausgeführt werden kann.", "isCorrect": false, "erklaerung": "Good for Day legt den aktuellen Handelsschluss als Gültigkeitsende fest. Ein regulärer Rest kann bis dahin im Buch warten."}, {"text": "Soll ein offener Rest auch am nächsten Handelstag bis zu einem festgelegten Enddatum warten können, passt Good till Date.", "isCorrect": true, "erklaerung": "Good till Date setzt den Handelsschluss des angegebenen Tages als Frist. Bis dahin kann der Auftrag bei passenden Gegenangeboten ausgeführt werden."}, {"text": "Wer eine sofortige Teilausführung zulassen und den Rest löschen möchte, erreicht das mit FOK.", "isCorrect": false, "erklaerung": "Für dieses Ziel passt IOC. FOK verlangt die sofortige vollständige Ausführung und löscht den gesamten Auftrag, wenn sie nicht möglich ist."}, {"text": "Good till Cancelled verschafft dem Auftrag bei gleichem Preis einen besseren Rang als einer älteren tagesgültigen Order.", "isCorrect": false, "erklaerung": "Die Gültigkeit regelt die Lebensdauer. Ein GTC-Auftrag erhält daraus keinen Vorrang vor einer älteren gleichrangigen Order."}]}, {"nummer": 3, "typ": "Kprim", "punkte": 3, "text": "Um 10:00 Uhr steht eine Iceberg-Verkaufsorder über 240\u00a0Stück zu 32,00\u00a0Euro im Buch, Spitze 60\u00a0Stück. Um 10:01 Uhr folgen 50 reguläre Verkaufsstücke zu 32,00\u00a0Euro. Es gibt keine weiteren Orders. Um 10:02 Uhr werden exakt die ersten 60 Iceberg-Stücke gekauft. Die Spitze wird erneuert.", "optionen": [{"text": "Die erneuerte Spitze behält den Zeitvorrang der ursprünglichen Order von 10:00 Uhr.", "isCorrect": false, "erklaerung": "Die neue sichtbare Spitze erhält im behandelten Xetra-Modell einen neuen Zeitstempel. Die reguläre Order von 10:01 Uhr ist nun älter."}, {"text": "Trifft im fortlaufenden Handel anschließend ein Market-Kauf über 70\u00a0Stück ein, werden zuerst die 50\u00a0Stück der regulären Verkaufsorder ausgeführt.", "isCorrect": true, "erklaerung": "Die regulären 50\u00a0Stück haben am gleichen Preis Zeitvorrang vor der erneuerten Spitze. Die restlichen 20\u00a0Stück des Kaufs gehen an die Iceberg Order."}, {"text": "Unmittelbar nach der Erneuerung sind von der Iceberg Order 60\u00a0Stück sichtbar und 120\u00a0Stück verdeckt.", "isCorrect": true, "erklaerung": "Von 240 − 60 = 180 offenen Iceberg-Stücken bilden 60 die erneuerte Spitze. Die verbleibenden 120 bilden die Reserve."}, {"text": "Fände unmittelbar nach der Erneuerung eine Auktion statt, gingen bei 32,00\u00a0Euro insgesamt 230 Verkaufsstücke in die kumulierte Menge ein.", "isCorrect": true, "erklaerung": "Die Auktion berücksichtigt alle noch offenen 180 Iceberg-Stücke sowie die 50 regulären Verkaufsstücke."}]}, {"nummer": 4, "typ": "Kprim", "punkte": 3, "text": "Eine Kauf-Stop-Market-Order über 80\u00a0Stück wartet auf einen Stop bei 106,00\u00a0Euro. Für die Auslösung zählt der letzte Handelspreis. Der beste Ask steigt auf 106,20\u00a0Euro, während R noch 105,90\u00a0Euro beträgt.", "optionen": [{"text": "Die Änderung des Ask aktiviert den Auftrag.", "isCorrect": false, "erklaerung": "Hier ist der letzte Handelspreis als Auslöser festgelegt. Der höhere Ask allein genügt nicht."}, {"text": "Vor der Aktivierung stehen die 80\u00a0Stück bereits als ausführbarer Market-Kauf in der Preisleiter.", "isCorrect": false, "erklaerung": "Zunächst wartet die Stop-Order auf ihre Bedingung. Erst bei Auslösung wird sie als Kauf-Market-Order aktiv."}, {"text": "Ein anschließender Abschluss genau zu 106,00\u00a0Euro erreicht die Schwelle des Kauf-Stops.", "isCorrect": true, "erklaerung": "Ein Kauf-Stop wird beim Erreichen oder Überschreiten der Schwelle aktiviert. Die Gleichheit genügt."}, {"text": "Nach Aktivierung ist 106,00\u00a0Euro die Preisobergrenze des Kaufs.", "isCorrect": false, "erklaerung": "Stop Market erzeugt eine Market Order ohne Preisobergrenze. Der tatsächlich gezahlte Preis hängt von den nach Aktivierung verfügbaren Angeboten ab."}]}]}, {"nummer": 6, "titel": "Transfer zwischen Preisbildung und Orderbedingungen", "fragen": [{"nummer": 1, "typ": "Single-Choice", "punkte": 3, "text": "Auf der Verkaufsseite liegen nur Limits, 45\u00a0Stück zu 18,10\u00a0Euro, 55 zu 18,20\u00a0Euro und 90 zu 18,30\u00a0Euro. Ein Kauf über 115\u00a0Stück hat Limit 18,20\u00a0Euro. Welche Aussage vergleicht IOC und FOK richtig, jeweils aus diesem unveränderten Buch?", "optionen": [{"text": "Mit IOC handeln 115\u00a0Stück, weil auf den drei Stufen zusammen 190\u00a0Stück verfügbar sind.", "isCorrect": false, "erklaerung": "Nur 45 + 55 = 100\u00a0Stück kosten höchstens 18,20\u00a0Euro. Das Kauflimit schließt die dritte Stufe aus."}, {"text": "Mit IOC handeln 45\u00a0Stück zu 18,10 und 55 zu 18,20\u00a0Euro. Bei FOK findet kein Abschluss statt.", "isCorrect": true, "erklaerung": "IOC erlaubt die sofortige Ausführung der 100 passenden Stücke und löscht 15. Bei FOK fehlen zur geforderten vollständigen Ausführung 15 passende Stücke. Alle Verkaufsorders bleiben dann erhalten."}, {"text": "Mit FOK handeln zunächst 45 und 55\u00a0Stück. Erst der verbleibende Rest von 15\u00a0Stück wird gelöscht.", "isCorrect": false, "erklaerung": "Diese Behandlung entspricht IOC. Bei FOK wird vor der ersten Ausführung geprüft, ob die gesamte Order innerhalb ihres Limits sofort ausführbar ist."}, {"text": "Mit IOC handeln 100\u00a0Stück. 15\u00a0Stück warten zum Kauflimit auf ein neues Gegenangebot.", "isCorrect": false, "erklaerung": "Der wartende Rest wäre bei einem regulären Kauf möglich. IOC löscht den Rest unmittelbar."}]}, {"nummer": 2, "typ": "Single-Choice", "punkte": 3, "text": "Eine reguläre Verkaufs-Limit-Order über 90\u00a0Stück mit L = 44,80\u00a0Euro trifft auf folgendes Kaufbuch: 30\u00a0Stück Market, 40\u00a0Stück mit Limit 45,20\u00a0Euro und 50\u00a0Stück mit Limit 44,70\u00a0Euro. R = 45,00\u00a0Euro. Welche Abfolge stimmt?", "optionen": [{"text": "30 zu 45,00\u00a0Euro, 40 zu 45,20\u00a0Euro, 20\u00a0Stück warten mit L = 44,80\u00a0Euro.", "isCorrect": false, "erklaerung": "Der erste Preis gegen die Market-Käufe ist max(R; L; B). Das bessere Bid von 45,20\u00a0Euro ist auch für diesen ersten Preis relevant."}, {"text": "70 zu 45,20\u00a0Euro, danach 20 zu 44,70\u00a0Euro.", "isCorrect": false, "erklaerung": "Die ersten 70\u00a0Stück können zu 45,20\u00a0Euro handeln. Das nächste Bid von 44,70\u00a0Euro unterschreitet jedoch das Verkaufslimit von 44,80\u00a0Euro."}, {"text": "30 zu 45,20\u00a0Euro, weitere 40 zu 45,20\u00a0Euro, 20\u00a0Stück warten mit L = 44,80\u00a0Euro.", "isCorrect": true, "erklaerung": "Gegen die Market-Käufe gilt max(45,00; 44,80; 45,20) = 45,20\u00a0Euro. Danach handeln die 40 limitierten Stücke zu ihrem Bid von 45,20\u00a0Euro. Das nächste Bid genügt dem Verkaufslimit nicht."}, {"text": "30 zu 44,80\u00a0Euro, weitere 40 zu 45,20\u00a0Euro, 20\u00a0Stück warten mit L = 44,80\u00a0Euro.", "isCorrect": false, "erklaerung": "Das Verkaufslimit ist der Mindestpreis. Bei der ersten Ausführung ermöglicht das bessere Bid einen Preis von 45,20\u00a0Euro."}]}, {"nummer": 3, "typ": "Single-Choice", "punkte": 3, "text": "Vergleichen Sie denselben Kauf-Market über 70\u00a0Stück in zwei Verfahren. Im fortlaufenden Handel trifft er auf 40 Verkaufsstücke zu 91,00\u00a0Euro und 60 zu 91,50\u00a0Euro. In der Auktion werden genau diese beiden Verkäufe und der Kauf gemeinsam gesammelt. Für die Auktion sind ausschließlich 91,00 und 91,50\u00a0Euro zugelassen. Welche Ausführungen erhält der Kauf?", "optionen": [{"text": "Fortlaufend 40 zu 91,00 und 30 zu 91,50\u00a0Euro. In der Auktion 70 zu 91,50\u00a0Euro.", "isCorrect": true, "erklaerung": "Fortlaufend werden die wartenden Limits der Reihe nach bedient. In der Auktion wären bei 91,00 nur 40, bei 91,50 hingegen 70\u00a0Stück ausführbar. Damit handeln alle 70 zum einheitlichen Preis von 91,50\u00a0Euro."}, {"text": "In beiden Verfahren 40 zu 91,00 und 30 zu 91,50\u00a0Euro.", "isCorrect": false, "erklaerung": "Das trifft auf die Ausführung im fortlaufenden Handel zu. Die Auktion bestimmt einen einzigen Preis für alle 70\u00a0Stück."}, {"text": "Fortlaufend 70 zu 91,50\u00a0Euro. In der Auktion 40 zu 91,00 und 30 zu 91,50\u00a0Euro.", "isCorrect": false, "erklaerung": "Die beiden Mechanismen sind vertauscht. Im fortlaufenden Handel hat das günstigere verkaufsseitige Limit Vorrang. In der Auktion gilt ein einheitlicher Preis."}, {"text": "Fortlaufend 40 zu 91,00 und 30 zu 91,50\u00a0Euro. In der Auktion 40 zu 91,00\u00a0Euro.", "isCorrect": false, "erklaerung": "Auch bei 91,50\u00a0Euro ist der Market-Kauf ausführbar. Dann kommen zusätzlich die 60 Verkaufsstücke mit diesem Limit infrage, sodass das Volumen von 40 auf 70 steigt."}]}, {"nummer": 4, "typ": "Single-Choice", "punkte": 3, "text": "Zwei Aufträge werden getrennt beurteilt. Ein Kauf-Stop-Limit über 60\u00a0Stück mit Stop 75,00 und Limit 75,30\u00a0Euro wird durch einen Abschluss zu 75,10\u00a0Euro aktiviert. Danach stehen 20\u00a0Stück zu 75,20 und 50 zu 75,30\u00a0Euro zum Verkauf. Im zweiten Versuch trifft unmittelbar nach demselben Abschluss eine Kauforder mit Limit 75,30\u00a0Euro auf dasselbe Buch. Ihr Zusatz Fill or Kill (FOK) verlangt, dass sofort insgesamt 60\u00a0Stück innerhalb des Kauflimits ausgeführt werden können. Welche Aussage stimmt?", "optionen": [{"text": "Nur das Stop Limit kann 60\u00a0Stück kaufen. Bei FOK müssen alle Stücke auf einer einzigen Preisstufe liegen.", "isCorrect": false, "erklaerung": "FOK verlangt sofortige Vollausführung innerhalb des Limits. Dafür dürfen mehrere passende Stufen herangezogen werden."}, {"text": "Nur der FOK-Kauf wird ausgeführt. Das Stop Limit muss erst einen Abschluss zu genau 75,00\u00a0Euro abwarten.", "isCorrect": false, "erklaerung": "Der Abschluss zu 75,10\u00a0Euro überschreitet den Kauf-Stop. Damit wird das Stop Limit bereits zu diesem Zeitpunkt aktiv."}, {"text": "Beide kaufen 60\u00a0Stück zum einheitlichen Preis von 75,30\u00a0Euro.", "isCorrect": false, "erklaerung": "75,30\u00a0Euro ist eine Preisobergrenze. Im fortlaufenden Handel werden die ersten 20\u00a0Stück zum günstigeren wartenden Verkaufslimit ausgeführt."}, {"text": "Beide kaufen 20\u00a0Stück zu 75,20\u00a0Euro und 40\u00a0Stück zu 75,30\u00a0Euro.", "isCorrect": true, "erklaerung": "Der Stop ist ausgelöst. Die aktive Limit Order darf beide Stufen nutzen. Für FOK sind gleichzeitig 20 + 50 = 70 passende Stücke verfügbar. Das reicht zur sofortigen vollständigen Ausführung der geforderten 60\u00a0Stück."}]}]}]};
+// Bewertungslogik des Selbsttests. Keine DOM-Zugriffe.
+// Zustand: state[key] mit key = aufgabenIndex + '-' + frageIndex.
+//   Kprim: Array aus 4 Werten 'WAHR' | 'FALSCH' | null.   Single-Choice: Optionsindex 0..3 oder null.
+function gradeKprim(frage, antworten) {
+  const a = Array.isArray(antworten) ? antworten : [null, null, null, null];
+  const perOption = frage.optionen.map((o, i) => (o.isCorrect ? 'WAHR' : 'FALSCH') === a[i]);
+  const correctCount = perOption.filter(Boolean).length;
+  const points = correctCount === 4 ? frage.punkte : correctCount === 3 ? frage.punkte / 2 : 0;
+  return { correctCount, points, perOption };
+}
+function gradeSC(frage, index) {
+  const isCorrect = index !== null && index !== undefined && frage.optionen[index] && frage.optionen[index].isCorrect === true;
+  return { isCorrect, points: isCorrect ? frage.punkte : 0 };
+}
+function gradeAll(data, state) {
+  let total = 0, max = 0; const perAufgabe = [], perQuestion = [];
+  data.aufgaben.forEach((auf, ai) => {
+    let ap = 0, am = 0;
+    auf.fragen.forEach((f, fi) => {
+      const key = ai + '-' + fi;
+      const r = f.typ === 'Kprim' ? gradeKprim(f, state[key]) : gradeSC(f, state[key]);
+      ap += r.points; am += f.punkte; perQuestion.push({ key, ...r, max: f.punkte });
+    });
+    total += ap; max += am; perAufgabe.push({ nummer: auf.nummer, titel: auf.titel, points: ap, max: am });
+  });
+  return { total, max, perAufgabe, perQuestion };
+}
+function countUnanswered(data, state) {
+  let n = 0;
+  data.aufgaben.forEach((auf, ai) => auf.fragen.forEach((f, fi) => {
+    const v = state[ai + '-' + fi];
+    if (f.typ === 'Kprim') { const a = Array.isArray(v) ? v : []; for (let i = 0; i < 4; i++) if (!a[i]) n++; }
+    else if (v === null || v === undefined) n++;
+  }));
+  return n;
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { gradeKprim, gradeSC, gradeAll, countUnanswered };
+
+// Oberflaeche des Selbsttests. Rechnet nichts selbst: jede Bewertung nutzt die gemeinsamen Bewertungsfunktionen
+// (gradeKprim, gradeSC, gradeAll, countUnanswered). Die Daten stehen in DATA.
+// Zustand: state[aufgabenIndex + '-' + frageIndex].
+
+let state = {};
+let submitted = false;
+
+const GESAMT_OFFEN = countUnanswered(DATA, {});
+
+/* Alle Daten werden ueber esc() eingefuegt. */
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* Zahl mit Dezimalkomma, hoechstens zwei Nachkommastellen. */
+function fmt(x) {
+  return (Math.round(x * 100) / 100).toString().replace('.', ',');
+}
+
+/* Text vor einem angehaengten ', richtig ist: ...': ein Schlusspunkt entfaellt, damit Punkt
+   und Komma nicht aufeinanderfolgen. Abkuerzungen (p. a., z. B., usw.) und
+   Auslassungspunkte behalten ihren Punkt. */
+const ABKUERZUNG_AM_ENDE = /(?:^|[\s(])(?:\p{L}\.\s?\p{L}|usw|bzw|etc|ca|ggf|vgl|inkl|zzgl|bspw|Mio|Mrd|Tsd|Nr)\.$/u;
+function ohneSchlusspunkt(text) {
+  const t = String(text === null || text === undefined ? '' : text);
+  const k = t.replace(/\s+$/, '');
+  if (!k.endsWith('.') || k.endsWith('..') || ABKUERZUNG_AM_ENDE.test(k)) return t;
+  return k.slice(0, -1);
+}
+
+/* Buchstabe a) bis d) zu einem Optionsindex. */
+function marke(oi) {
+  return String.fromCharCode(97 + oi) + ')';
+}
+
+/* Zeilenumbrueche im Fragetext werden zu Absaetzen. */
+function absaetze(text) {
+  const teile = String(text === null || text === undefined ? '' : text)
+    .split(/\n+/).filter(function (t) { return t.trim() !== ''; });
+  if (teile.length === 0) return '';
+  return teile.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
+}
+
+/* Loesungstext fuer die Anzeige: Zeilen, die mit "Quelle:" beginnen, entfallen. */
+const QUELLENZEILE = /^\s*quelle\s*:/i;
+function ohneQuellenzeilen(text) {
+  return String(text === null || text === undefined ? '' : text)
+    .split('\n')
+    .filter(function (z) { return !QUELLENZEILE.test(z); })
+    .join('\n')
+    .replace(/\s+$/, '');
+}
+
+function alleErklaerungen(frage) {
+  return frage.optionen.every(function (o) {
+    return o.erklaerung && String(o.erklaerung).trim() !== '';
+  });
+}
+
+function typName(typ) {
+  return typ === 'Kprim'
+    ? 'KPRIM, vier Aussagen je Frage'
+    : 'Single Choice, eine richtige Antwort je Frage';
+}
+
+function render() {
+  let html = '';
+  DATA.aufgaben.forEach(function (auf, ai) {
+    const fragen = auf.fragen || [];
+    const typ = fragen.length ? fragen[0].typ : '';
+    const punkte = fragen.reduce(function (s, f) { return s + f.punkte; }, 0);
+    html += '<section class="aufgabe" id="aufgabe-' + ai + '">'
+      + '<div class="section-head">'
+      + '<div class="section-num">Aufgabe ' + esc(auf.nummer) + '</div>'
+      + '<div class="section-title">' + esc(auf.titel) + '</div>'
+      + '<div class="section-meta">' + esc(typName(typ)) + ', ' + fmt(punkte) + ' Punkte</div>'
+      + '</div>';
+    fragen.forEach(function (f, fi) { html += frageHtml(auf, ai, f, fi); });
+    html += '</section>';
+  });
+  document.getElementById('test').innerHTML = html;
+}
+
+function frageHtml(auf, ai, f, fi) {
+  let h = '<article class="frage" id="frage-' + ai + '-' + fi + '">'
+    + '<div class="frage-top">'
+    + '<span class="frage-nr">Frage ' + esc(auf.nummer) + '.' + esc(f.nummer) + '</span>'
+    + '<span class="frage-pts">' + fmt(f.punkte) + ' Punkte</span>'
+    + '<span class="frage-score" id="fs-' + ai + '-' + fi + '"></span>'
+    + '</div>'
+    + '<div class="frage-body">' + absaetze(f.text) + '</div>';
+
+  if (f.typ === 'Kprim') {
+    f.optionen.forEach(function (o, oi) {
+      h += '<div class="stmt" id="stmt-' + ai + '-' + fi + '-' + oi + '">'
+        + '<div class="stmt-text"><span class="lbl">' + marke(oi) + '</span>' + esc(o.text) + '</div>'
+        + '<div class="choice-wrap">'
+        + '<button type="button" class="choice" data-val="WAHR" onclick="pickKprim(' + ai + ',' + fi + ',' + oi + ',&quot;WAHR&quot;,this)">Richtig</button>'
+        + '<button type="button" class="choice" data-val="FALSCH" onclick="pickKprim(' + ai + ',' + fi + ',' + oi + ',&quot;FALSCH&quot;,this)">Falsch</button>'
+        + '</div>'
+        + '<div class="stmt-result" id="res-' + ai + '-' + fi + '-' + oi + '"></div>'
+        + '</div>';
+    });
+  } else {
+    h += '<div class="optionen">';
+    f.optionen.forEach(function (o, oi) {
+      h += '<button type="button" class="option" id="opt-' + ai + '-' + fi + '-' + oi + '"'
+        + ' onclick="pickSC(' + ai + ',' + fi + ',' + oi + ',this)">'
+        + '<span class="lbl">' + marke(oi) + '</span>'
+        + '<span class="option-text">' + esc(o.text) + '</span></button>';
+    });
+    h += '</div><div class="frage-result" id="res-' + ai + '-' + fi + '"></div>';
+  }
+
+  h += '<div class="frage-loesung" id="loes-' + ai + '-' + fi + '" data-has="0"></div>'
+    + '</article>';
+  return h;
+}
+
+function pickKprim(ai, fi, oi, val, btn) {
+  if (submitted) return;
+  const key = ai + '-' + fi;
+  if (!Array.isArray(state[key])) state[key] = [null, null, null, null];
+  state[key][oi] = val;
+  const wrap = btn.parentElement;
+  wrap.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('sel'); });
+  btn.classList.add('sel');
+  updateCounter();
+}
+
+function pickSC(ai, fi, oi, btn) {
+  if (submitted) return;
+  state[ai + '-' + fi] = oi;
+  const wrap = btn.parentElement;
+  wrap.querySelectorAll('.option').forEach(function (c) { c.classList.remove('sel'); });
+  btn.classList.add('sel');
+  updateCounter();
+}
+
+function updateCounter() {
+  const offen = countUnanswered(DATA, state);
+  document.getElementById('answered').textContent = GESAMT_OFFEN - offen;
+  document.getElementById('answeredTotal').textContent = GESAMT_OFFEN;
+}
+
+function submitTest() {
+  if (submitted) return;
+  const offen = countUnanswered(DATA, state);
+  if (offen > 0) {
+    const frage = 'Es sind noch ' + offen + ' Aussagen und Fragen unbeantwortet. '
+      + 'Sie zählen als falsch. Jetzt trotzdem abgeben?';
+    if (!window.confirm(frage)) return;
+  } else if (!window.confirm('Jetzt abgeben? Danach sind keine Änderungen mehr möglich.')) {
+    return;
+  }
+  submitted = true;
+  document.body.classList.add('submitted');
+  showResults(gradeAll(DATA, state));
+  const abgeben = document.getElementById('submitBtn');
+  abgeben.disabled = true;
+  abgeben.textContent = 'Abgegeben';
+  document.getElementById('resetBtn').style.display = '';
+  document.getElementById('ergebnis').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showResults(result) {
+  DATA.aufgaben.forEach(function (auf, ai) {
+    (auf.fragen || []).forEach(function (f, fi) {
+      const key = ai + '-' + fi;
+      const r = f.typ === 'Kprim' ? gradeKprim(f, state[key]) : gradeSC(f, state[key]);
+      if (f.typ === 'Kprim') zeigeKprim(f, ai, fi, r);
+      else zeigeSC(f, ai, fi, r, state[key]);
+
+      const score = document.getElementById('fs-' + ai + '-' + fi);
+      if (f.typ === 'Kprim') {
+        score.textContent = r.correctCount + ' von 4 korrekt, ' + fmt(r.points) + ' von ' + fmt(f.punkte) + ' Punkten';
+        score.style.color = r.correctCount === 4 ? 'var(--gruen)' : (r.correctCount === 3 ? 'var(--th-orange)' : 'var(--th-rot)');
+      } else {
+        score.textContent = fmt(r.points) + ' von ' + fmt(f.punkte) + ' Punkten';
+        score.style.color = r.isCorrect ? 'var(--gruen)' : 'var(--th-rot)';
+      }
+
+      const loesung = alleErklaerungen(f) ? '' : ohneQuellenzeilen(f.loesung);
+      if (loesung) {
+        const box = document.getElementById('loes-' + ai + '-' + fi);
+        box.textContent = loesung;
+        box.setAttribute('data-has', '1');
+      }
+    });
+  });
+  zeigeUebersicht(result);
+}
+
+function zeigeKprim(f, ai, fi, r) {
+  const gegeben = Array.isArray(state[ai + '-' + fi]) ? state[ai + '-' + fi] : [];
+  f.optionen.forEach(function (o, oi) {
+    const richtigText = o.isCorrect ? 'Richtig' : 'Falsch';
+    const wahl = gegeben[oi] || null;
+    const wahlText = wahl === 'WAHR' ? 'Richtig' : (wahl === 'FALSCH' ? 'Falsch' : 'nicht beantwortet');
+    const ok = r.perOption[oi];
+    const box = document.getElementById('res-' + ai + '-' + fi + '-' + oi);
+    box.className = 'stmt-result ' + (ok ? 'ok' : 'bad');
+    box.innerHTML = '<span class="verdict">' + (ok ? 'Korrekt' : 'Falsch') + '</span> '
+      + '<span class="meta">Ihre Antwort: ' + esc(wahlText)
+      + (ok ? '' : ', richtig ist: ' + esc(richtigText)) + '</span>'
+      + (o.erklaerung ? '<div class="expl">' + esc(o.erklaerung) + '</div>' : '');
+    const wrap = document.getElementById('stmt-' + ai + '-' + fi + '-' + oi).querySelector('.choice-wrap');
+    wrap.querySelectorAll('.choice').forEach(function (c) {
+      if (c.dataset.val === (o.isCorrect ? 'WAHR' : 'FALSCH')) c.classList.add('key-correct');
+      if (!ok && wahl && c.dataset.val === wahl) c.classList.add('key-wrongpick');
+    });
+  });
+}
+
+function zeigeSC(f, ai, fi, r, gewaehlt) {
+  const richtigIdx = f.optionen.findIndex(function (o) { return o.isCorrect === true; });
+  const hatWahl = gewaehlt !== null && gewaehlt !== undefined && f.optionen[gewaehlt];
+  const wahlText = hatWahl
+    ? marke(gewaehlt) + ' ' + f.optionen[gewaehlt].text
+    : 'nicht beantwortet';
+  let expl = '';
+  if (hatWahl && !r.isCorrect && f.optionen[gewaehlt].erklaerung) {
+    expl += '<div class="expl">Ihre Wahl ' + marke(gewaehlt) + ' ' + esc(f.optionen[gewaehlt].erklaerung) + '</div>';
+  }
+  if (richtigIdx >= 0 && f.optionen[richtigIdx].erklaerung) {
+    expl += '<div class="expl">Richtig ' + marke(richtigIdx) + ' ' + esc(f.optionen[richtigIdx].erklaerung) + '</div>';
+  }
+  const box = document.getElementById('res-' + ai + '-' + fi);
+  box.className = 'frage-result ' + (r.isCorrect ? 'ok' : 'bad');
+  box.innerHTML = '<span class="verdict">' + (r.isCorrect ? 'Korrekt' : 'Falsch') + '</span> '
+    + '<span class="meta">Ihre Antwort: ' + esc(r.isCorrect ? wahlText : ohneSchlusspunkt(wahlText))
+    + (r.isCorrect ? '' : ', richtig ist: ' + esc(marke(richtigIdx) + ' ' + (richtigIdx >= 0 ? f.optionen[richtigIdx].text : ''))) + '</span>'
+    + expl;
+  f.optionen.forEach(function (o, oi) {
+    const btn = document.getElementById('opt-' + ai + '-' + fi + '-' + oi);
+    if (o.isCorrect) btn.classList.add('key-correct');
+    if (!r.isCorrect && hatWahl && oi === gewaehlt) btn.classList.add('key-wrongpick');
+  });
+}
+
+function zeigeUebersicht(result) {
+  const prozent = result.max > 0 ? Math.round(result.total / result.max * 1000) / 10 : 0;
+  let html = '<div class="score-grid">'
+    + '<div class="score-card main"><div class="score-title">Erreichte Punkte</div>'
+    + '<div class="score-value">' + fmt(result.total) + ' <span class="unit">von ' + fmt(result.max) + '</span></div>'
+    + '<div class="score-sub">' + fmt(prozent) + ' Prozent der Maximalpunktzahl</div></div>';
+  result.perAufgabe.forEach(function (a) {
+    html += '<div class="score-card"><div class="score-title">Aufgabe ' + esc(a.nummer) + '</div>'
+      + '<div class="score-value">' + fmt(a.points) + ' <span class="unit">von ' + fmt(a.max) + '</span></div>'
+      + '<div class="score-sub">' + esc(a.titel) + '</div></div>';
+  });
+  html += '</div><p class="legend-line">Die Auswertung je Aussage und je Frage steht unten bei den Aufgaben.</p>';
+  document.getElementById('ergebnis').innerHTML = html;
+}
+
+function resetTest() {
+  if (!window.confirm('Selbsttest zurücksetzen und neu beginnen? Ihre Antworten gehen verloren.')) return;
+  state = {};
+  submitted = false;
+  document.body.classList.remove('submitted');
+  document.getElementById('ergebnis').innerHTML = '';
+  const abgeben = document.getElementById('submitBtn');
+  abgeben.disabled = false;
+  abgeben.textContent = 'Abgeben';
+  document.getElementById('resetBtn').style.display = 'none';
+  render();
+  updateCounter();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+updateCounter();
+
+</script>
+</body>
+</html>

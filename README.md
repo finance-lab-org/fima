@@ -19,6 +19,12 @@ Selbsttests und interaktive Veranschaulichungen zur Vorlesung **Finanzmanagement
 | [`kapitel-02/veranschaulichungen/index.html`](kapitel-02/veranschaulichungen/index.html) | Übersicht der Veranschaulichungen |
 | [`kapitel-02/veranschaulichungen/zwei-wertpapierfall.html`](kapitel-02/veranschaulichungen/zwei-wertpapierfall.html) | Veranschaulichung: Zwei Wertpapiere: Risiko und Diversifikation |
 | [`kapitel-02/veranschaulichungen/portfolioraum.html`](kapitel-02/veranschaulichungen/portfolioraum.html) | Veranschaulichung: Mehrere Wertpapiere: Portfolioraum, MVP und Tangentialportfolio |
+| [`kapitel-02/veranschaulichungen/portfolio-simulation.html`](kapitel-02/veranschaulichungen/portfolio-simulation.html) | Veranschaulichung: Portfolio-Labor mit historischen Monatsrenditen |
+| [`kapitel-03/index.html`](kapitel-03/index.html) | Kapitel 3: Marktdesign und Orderbuch, Kapitelseite |
+| [`kapitel-03/selbsttest.html`](kapitel-03/selbsttest.html) | Selbsttest, 72 Punkte |
+| [`kapitel-03/veranschaulichungen/index.html`](kapitel-03/veranschaulichungen/index.html) | Übersicht der Veranschaulichungen |
+| [`kapitel-03/veranschaulichungen/fortlaufender-handel.html`](kapitel-03/veranschaulichungen/fortlaufender-handel.html) | Veranschaulichung: Training zur Preisfeststellung im fortlaufenden Handel |
+| [`kapitel-03/veranschaulichungen/auktionshandel.html`](kapitel-03/veranschaulichungen/auktionshandel.html) | Veranschaulichung: Training zur Preisfeststellung im Auktionshandel |
 
 Einstiegspunkt: [`index.html`](index.html)
 
